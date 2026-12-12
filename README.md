@@ -1,4 +1,4 @@
-# SDL2x360
+# SDL3x360
 A Working in progress(W.I.P) SDL3 Port for XBOX 360
 using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL3](https://github.com/libsdl-org/SDL) as base
 
