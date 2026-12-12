@@ -20,4 +20,5 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 
 # Credits
 @Team-Resurgent for providing the SDL3 as reference to make this port
+
 @MrMilenko for the SDL2 port which was used for reference
