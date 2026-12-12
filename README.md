@@ -5,7 +5,7 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 # Contact:
 [My Discord](Wolf3s#6897)
 
-# Working Libraries:
+# Missing Libraries to port:
 - SDL3(3.4.22)
 - SDL3_mixer(3.2.6)
 - SDL3_net(3.2.0)
