@@ -317,7 +317,21 @@
 #define SDL_PLATFORM_CYGWIN 1
 #endif
 
-#if (defined(_WIN32) || defined(SDL_PLATFORM_CYGWIN)) && !defined(__NGAGE__)
+
+#if defined(_XBOX) && !defined(_GAMING_XBOX) && !defined(_GAMING_XBOX_XBOXONE) && !defined(_GAMING_XBOX_SCARLETT)
+
+/**
+ * A preprocessor macro that is only defined if compiling for the
+ * Microsoft Xbox 360 (2006) with the RXDK360 toolchain.
+ *
+ * The RXDK360 compiler targets powerpc-unknown-xbox360, so `_WIN32` is predefined,
+ * but the console has no Win32 subsystem; this platform is deliberately not
+ * SDL_PLATFORM_WINDOWS.
+ */
+#define SDL_PLATFORM_XBOX360 1
+#endif
+
+#if (defined(_WIN32) || defined(SDL_PLATFORM_CYGWIN)) && !defined(__NGAGE__) && !defined(SDL_PLATFORM_XBOX360)
 
 /**
  * A preprocessor macro that is only defined if compiling for Windows.

@@ -43,7 +43,7 @@
 
 #include <SDL3/SDL_stdinc.h>
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if defined(_MSC_VER) && (_MSC_VER >= 1400) && !defined(SDL_PLATFORM_XBOX360)
 /* As of Clang 11, '_m_prefetchw' is conflicting with the winnt.h's version,
    so we define the needed '_m_prefetch' here as a pseudo-header, until the issue is fixed. */
 #if defined(__clang__) && !SDL_HAS_BUILTIN(_m_prefetch)

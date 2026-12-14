@@ -810,6 +810,8 @@ const char *SDL_GetPlatform(void)
     return "Windows";
 #elif defined(SDL_PLATFORM_WINGDK)
     return "WinGDK";
+#elif defined(SDL_PLATFORM_XBOX360)
+    return "Xbox 360";
 #elif defined(SDL_PLATFORM_XBOXONE)
     return "Xbox One";
 #elif defined(SDL_PLATFORM_XBOXSERIES)

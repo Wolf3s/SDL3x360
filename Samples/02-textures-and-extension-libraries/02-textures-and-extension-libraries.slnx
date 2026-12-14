@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="Release_LTCG" />
+    <Platform Name="Xbox 360" />
+  </Configurations>
+  <Project Path="02-textures-and-extension-libraries.vcxproj">
+    <Deploy />
+  </Project>
+</Solution>

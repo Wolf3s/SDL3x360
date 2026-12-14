@@ -13,7 +13,7 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 - SDL3_ttf(3.2.2)
 
 # TODO:
-- Make the initial port
+- Port the essential things to make compile
 
 # Copyright 
 2026 André "Wolf3s" Guilherme 

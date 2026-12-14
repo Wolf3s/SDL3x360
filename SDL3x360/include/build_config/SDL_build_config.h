@@ -37,6 +37,8 @@
 #include "SDL_build_config_windows.h"
 #elif defined(SDL_PLATFORM_WINGDK)
 #include "SDL_build_config_wingdk.h"
+#elif defined(SDL_PLATFORM_XBOX360)
+#include "SDL_build_config_xbox360.h"
 #elif defined(SDL_PLATFORM_XBOXONE) || defined(SDL_PLATFORM_XBOXSERIES)
 #include "SDL_build_config_xbox.h"
 #elif defined(SDL_PLATFORM_MACOS)

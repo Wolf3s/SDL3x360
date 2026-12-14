@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Xbox 360" />
+  </Configurations>
+  <Project Path="SDL3x360/SDL3x360.vcxproj" Id="042b5c83-2017-4be4-8611-39630d9bea95">
+    <Deploy />
+  </Project>
+</Solution>
