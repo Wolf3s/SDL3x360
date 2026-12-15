@@ -5,20 +5,22 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 # Contact:
 [My Discord](Wolf3s#6897)
 
-# Missing Libraries to port:
+# Ported libraries:
 - SDL3(3.4.22)
+
+# Missing Libraries to port:
 - SDL3_mixer(3.2.6)
 - SDL3_net(3.2.0)
 - SDL3_image(3.4.10)
 - SDL3_ttf(3.2.2)
 
 # TODO:
-- Port the essential things to make compile
+- Port audio, renderer and joystick
+- Port some examples to Xbox 360
 
 # Copyright 
 2026 André "Wolf3s" Guilherme 
 
 # Credits
 @Team-Resurgent for providing the SDL3 as reference to make this port
-
 @MrMilenko for the SDL2 port which was used for reference

@@ -25,7 +25,8 @@
 
 #include <SDL3/SDL_platform_defines.h>
 
-/* Original Xbox, built with the RXDK clang toolchain (i686, Pentium III, picolibc
+/* Original
+, built with the RXDK clang toolchain (i686, Pentium III, picolibc
    on the Xbox kernel). Static library only; there is no dynamic loader. */
 
 #define HAVE_GCC_ATOMICS 1
@@ -167,13 +168,12 @@
 #define SDL_TRAY_DUMMY 1
 #define SDL_POWER_HARDWIRED 1
 
-#if 0
 #define SDL_THREAD_XBOX360 1
 #define SDL_TIMER_XBOX360      1
-#else
-#define SDL_THREADS_DISABLED 1
-#define SDL_TIMER_DUMMY  1
-#endif
+
+#define SDL_THREAD_GENERIC_COND_SUFFIX   1
+#define SDL_THREAD_GENERIC_RWLOCK_SUFFIX 1
+
 /* RXDK libc provides tm_gmtoff and derives TZ from the console's time zone. */
 #define SDL_TIME_UNIX 1
 
@@ -181,7 +181,5 @@
 #define SDL_FSOPS_POSIX 1
 
 #define SDL_VIDEO_DRIVER_XBOX360 1
-#define SDL_VIDEO_DRIVER_DUMMY 1
-#define SDL_VIDEO_DRIVER_OFFSCREEN 1
 
 #endif /* SDL_build_config_xbox360_h_ */

@@ -49,9 +49,6 @@
     <Filter Include="src\filesystem">
       <UniqueIdentifier>{0e86c110-7285-4ab6-8a27-5271094caf95}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\filesystem\dummy">
-      <UniqueIdentifier>{2573ea34-2b80-4f38-aa92-8dd072edb757}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\gpu">
       <UniqueIdentifier>{0eb55630-36ac-4e3c-ae87-b9f0092c5eee}</UniqueIdentifier>
     </Filter>
@@ -85,14 +82,8 @@
     <Filter Include="src\locale">
       <UniqueIdentifier>{f69c1224-6e06-4613-b381-fd917197d553}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\locale\dummy">
-      <UniqueIdentifier>{16eabe08-9702-481a-beb5-625f81888844}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\main">
       <UniqueIdentifier>{8cf85d19-b0a3-4662-a528-e8939c57f94f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\main\generic">
-      <UniqueIdentifier>{aaf77783-9db2-477e-bb62-31c1d6462539}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\misc">
       <UniqueIdentifier>{137fdcd7-bb8b-440d-95c6-c1c3bfd9d308}</UniqueIdentifier>
@@ -133,9 +124,6 @@
     <Filter Include="src\thread">
       <UniqueIdentifier>{0ca4b76c-fb91-458a-bd59-fc068fd078f6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\thread\generic">
-      <UniqueIdentifier>{deb3d463-0211-4670-9134-bbae7692dad1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\time">
       <UniqueIdentifier>{b0340a76-ff74-4c02-b461-7e25d315f5fd}</UniqueIdentifier>
     </Filter>
@@ -151,11 +139,38 @@
     <Filter Include="src\video">
       <UniqueIdentifier>{407a30aa-e411-42f4-9395-2d9daff437f5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\video\dummy">
-      <UniqueIdentifier>{bec1efb5-2219-4e52-822b-fb417d9dd649}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\video\yuv2rgb">
       <UniqueIdentifier>{4a0cf082-4707-4776-81bb-dcda5d11c151}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\locale\xbox360">
+      <UniqueIdentifier>{a53d0626-b0d8-4f85-b184-a5941683676e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core\xbox360">
+      <UniqueIdentifier>{38b19128-a661-4a99-8cb9-7a4baee4cf15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\filesystem\xbox360">
+      <UniqueIdentifier>{2573ea34-2b80-4f38-aa92-8dd072edb757}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\main\xbox360">
+      <UniqueIdentifier>{9d7f8805-eb4f-4670-8837-cd431cb488e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\time\unix">
+      <UniqueIdentifier>{a2e04703-b80c-4a91-a695-0686a756752b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\timer\xbox360">
+      <UniqueIdentifier>{407b0a25-8057-4bd7-9187-8e0f2f270222}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\thread\xbox360">
+      <UniqueIdentifier>{b633b35a-ae1b-40ca-af25-d52858f5a144}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\thread\generic">
+      <UniqueIdentifier>{3f9577b0-4358-466d-b1e8-ef450f5edbc3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\joystick\virtual">
+      <UniqueIdentifier>{28d6fbde-cf96-488b-b434-0512b4f74b24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\video\xbox360">
+      <UniqueIdentifier>{4ade8a14-f379-458b-a532-a262928c8739}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -474,9 +489,6 @@
     <ClInclude Include="src\camera\SDL_syscamera.h">
       <Filter>src\camera</Filter>
     </ClInclude>
-    <ClInclude Include="src\core\SDL_core_unsupported.h">
-      <Filter>src\core</Filter>
-    </ClInclude>
     <ClInclude Include="src\cpuinfo\SDL_cpuinfo_c.h">
       <Filter>src\cpuinfo</Filter>
     </ClInclude>
@@ -702,18 +714,6 @@
     <ClInclude Include="src\thread\SDL_thread_c.h">
       <Filter>src\thread</Filter>
     </ClInclude>
-    <ClInclude Include="src\thread\generic\SDL_systhread_c.h">
-      <Filter>src\thread\generic</Filter>
-    </ClInclude>
-    <ClInclude Include="src\thread\generic\SDL_syscond_c.h">
-      <Filter>src\thread\generic</Filter>
-    </ClInclude>
-    <ClInclude Include="src\thread\generic\SDL_sysmutex_c.h">
-      <Filter>src\thread\generic</Filter>
-    </ClInclude>
-    <ClInclude Include="src\thread\generic\SDL_sysrwlock_c.h">
-      <Filter>src\thread\generic</Filter>
-    </ClInclude>
     <ClInclude Include="src\time\SDL_time_c.h">
       <Filter>src\time</Filter>
     </ClInclude>
@@ -777,20 +777,8 @@
     <ClInclude Include="src\video\SDL_video_c.h">
       <Filter>src\video</Filter>
     </ClInclude>
-    <ClInclude Include="src\video\SDL_video_unsupported.h">
-      <Filter>src\video</Filter>
-    </ClInclude>
     <ClInclude Include="src\video\SDL_vulkan_internal.h">
       <Filter>src\video</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\dummy\SDL_nullevents_c.h">
-      <Filter>src\video\dummy</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\dummy\SDL_nullframebuffer_c.h">
-      <Filter>src\video\dummy</Filter>
-    </ClInclude>
-    <ClInclude Include="src\video\dummy\SDL_nullvideo.h">
-      <Filter>src\video\dummy</Filter>
     </ClInclude>
     <ClInclude Include="src\SDL_assert_c.h">
       <Filter>src</Filter>
@@ -845,6 +833,27 @@
     </ClInclude>
     <ClInclude Include="src\video\yuv2rgb\yuv_rgb_internal.h">
       <Filter>src\video\yuv2rgb</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\xbox360\SDL_xbox360.h">
+      <Filter>src\core\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\core\xbox360\SDL_xinput.h">
+      <Filter>src\core\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\thread\xbox360\SDL_sysmutex_c.h">
+      <Filter>src\thread\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\thread\xbox360\SDL_systhread_c.h">
+      <Filter>src\thread\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\thread\generic\SDL_syscond_c.h">
+      <Filter>src\thread\generic</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\virtual\SDL_virtualjoystick_c.h">
+      <Filter>src\joystick\virtual</Filter>
+    </ClInclude>
+    <ClInclude Include="src\video\xbox360\SDL_xbox360video.h">
+      <Filter>src\video\xbox360</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -919,9 +928,6 @@
     <ClCompile Include="src\camera\dummy\SDL_camera_dummy.c">
       <Filter>src\camera\dummy</Filter>
     </ClCompile>
-    <ClCompile Include="src\core\SDL_core_unsupported.c">
-      <Filter>src\core</Filter>
-    </ClCompile>
     <ClCompile Include="src\cpuinfo\SDL_cpuinfo.c">
       <Filter>src\cpuinfo</Filter>
     </ClCompile>
@@ -990,12 +996,6 @@
     </ClCompile>
     <ClCompile Include="src\filesystem\SDL_filesystem.c">
       <Filter>src\filesystem</Filter>
-    </ClCompile>
-    <ClCompile Include="src\filesystem\dummy\SDL_sysfsops.c">
-      <Filter>src\filesystem\dummy</Filter>
-    </ClCompile>
-    <ClCompile Include="src\filesystem\dummy\SDL_sysfilesystem.c">
-      <Filter>src\filesystem\dummy</Filter>
     </ClCompile>
     <ClCompile Include="src\gpu\SDL_gpu.c">
       <Filter>src\gpu</Filter>
@@ -1108,9 +1108,6 @@
     <ClCompile Include="src\loadso\dummy\SDL_sysloadso.c">
       <Filter>src\loadso\dummy</Filter>
     </ClCompile>
-    <ClCompile Include="src\locale\dummy\SDL_syslocale.c">
-      <Filter>src\locale\dummy</Filter>
-    </ClCompile>
     <ClCompile Include="src\locale\SDL_locale.c">
       <Filter>src\locale</Filter>
     </ClCompile>
@@ -1119,9 +1116,6 @@
     </ClCompile>
     <ClCompile Include="src\main\SDL_runapp.c">
       <Filter>src\main</Filter>
-    </ClCompile>
-    <ClCompile Include="src\main\generic\SDL_sysmain_callbacks.c">
-      <Filter>src\main\generic</Filter>
     </ClCompile>
     <ClCompile Include="src\misc\SDL_libusb.c">
       <Filter>src\misc</Filter>
@@ -1231,24 +1225,6 @@
     <ClCompile Include="src\thread\SDL_thread.c">
       <Filter>src\thread</Filter>
     </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_syssem.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_systhread.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_systls.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_syscond.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_sysmutex.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
-    <ClCompile Include="src\thread\generic\SDL_sysrwlock.c">
-      <Filter>src\thread\generic</Filter>
-    </ClCompile>
     <ClCompile Include="src\time\SDL_time.c">
       <Filter>src\time</Filter>
     </ClCompile>
@@ -1321,23 +1297,11 @@
     <ClCompile Include="src\video\SDL_video.c">
       <Filter>src\video</Filter>
     </ClCompile>
-    <ClCompile Include="src\video\SDL_video_unsupported.c">
-      <Filter>src\video</Filter>
-    </ClCompile>
     <ClCompile Include="src\video\SDL_vulkan_utils.c">
       <Filter>src\video</Filter>
     </ClCompile>
     <ClCompile Include="src\video\SDL_yuv.c">
       <Filter>src\video</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\dummy\SDL_nullframebuffer.c">
-      <Filter>src\video\dummy</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\dummy\SDL_nullvideo.c">
-      <Filter>src\video\dummy</Filter>
-    </ClCompile>
-    <ClCompile Include="src\video\dummy\SDL_nullevents.c">
-      <Filter>src\video\dummy</Filter>
     </ClCompile>
     <ClCompile Include="src\SDL.c">
       <Filter>src</Filter>
@@ -1377,6 +1341,57 @@
     </ClCompile>
     <ClCompile Include="src\video\yuv2rgb\yuv_rgb_std.c">
       <Filter>src\video\yuv2rgb</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\xbox360\SDL_xbox360.c">
+      <Filter>src\core\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\xbox360\SDL_xinput.c">
+      <Filter>src\core\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\locale\xbox360\SDL_syslocale.c">
+      <Filter>src\locale\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\filesystem\xbox360\SDL_sysfilesystem.c">
+      <Filter>src\filesystem\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main\xbox360\SDL_sysmain_runapp.c">
+      <Filter>src\main\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\time\unix\SDL_systime.c">
+      <Filter>src\time\unix</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timer\xbox360\SDL_systimer.c">
+      <Filter>src\timer\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_syscond_cv.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_sysmutex.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_sysrwlock_srw.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_syssem.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_systhread.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\xbox360\SDL_systls.c">
+      <Filter>src\thread\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\thread\generic\SDL_syscond.c">
+      <Filter>src\thread\generic</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\virtual\SDL_virtualjoystick.c">
+      <Filter>src\joystick\virtual</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\xbox360\SDL_xbox360video.c">
+      <Filter>src\video\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\xbox360\SDL_xbox360framebuffer.c">
+      <Filter>src\video\xbox360</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
