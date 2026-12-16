@@ -16,6 +16,7 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 
 # TODO:
 - Port renderer
+- Fix video not working
 - Port some examples to Xbox 360
 
 # Copyright 
