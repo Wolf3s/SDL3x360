@@ -61,13 +61,13 @@
 #define XBOX360_StringToUTF8A(S) SDL_iconv_string("UTF-8", "ASCII", (const char *)(S), (SDL_strlen(S) + 1))
 #define XBOX360_UTF8ToStringA(S) SDL_iconv_string("ASCII", "UTF-8", (const char *)(S), SDL_strlen(S) + 1)
 #if UNICODE
-#define XBOX360_StringToUTF8 WIN_StringToUTF8W
-#define XBOX360_UTF8ToString WIN_UTF8ToStringW
+#define XBOX360_StringToUTF8 XBOX360_StringToUTF8W
+#define XBOX360_UTF8ToString XBOX360_UTF8ToStringW
 #define SDL_tcslen       SDL_wcslen
 #define SDL_tcsstr       SDL_wcsstr
 #else
-#define XBOX360_StringToUTF8 WIN_StringToUTF8A
-#define XBOX360_UTF8ToString WIN_UTF8ToStringA
+#define XBOX360_StringToUTF8 XBOX360_StringToUTF8A
+#define XBOX360_UTF8ToString XBOX360_UTF8ToStringA
 #define SDL_tcslen       SDL_strlen
 #define SDL_tcsstr       SDL_strstr
 #endif

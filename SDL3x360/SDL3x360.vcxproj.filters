@@ -19,9 +19,6 @@
     <Filter Include="src\audio">
       <UniqueIdentifier>{46028f2e-aa58-4e9b-a1bc-868c518ef123}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\audio\dummy">
-      <UniqueIdentifier>{2bf47f2f-8547-48b8-833c-f89b78f508d2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\camera">
       <UniqueIdentifier>{999764a0-9296-4f7b-ae20-7496ef6ecf85}</UniqueIdentifier>
     </Filter>
@@ -66,9 +63,6 @@
     </Filter>
     <Filter Include="src\joystick">
       <UniqueIdentifier>{eb47ed12-bb91-4ac2-96b3-95256ad75dde}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="src\joystick\dummy">
-      <UniqueIdentifier>{b63613aa-5952-4dd3-aa69-534e4537795f}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\libm">
       <UniqueIdentifier>{9a8bc852-a9fc-4265-9283-24836ffa9c97}</UniqueIdentifier>
@@ -171,6 +165,12 @@
     </Filter>
     <Filter Include="src\video\xbox360">
       <UniqueIdentifier>{4ade8a14-f379-458b-a532-a262928c8739}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\joystick\xbox360">
+      <UniqueIdentifier>{e36e558f-18e7-446e-a53e-4bb563e99e33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\audio\xaudio2">
+      <UniqueIdentifier>{927eb27b-8b4a-4e83-89e3-fe04cfebd69a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -479,9 +479,6 @@
     </ClInclude>
     <ClInclude Include="src\audio\SDL_sysaudio.h">
       <Filter>src\audio</Filter>
-    </ClInclude>
-    <ClInclude Include="src\audio\dummy\SDL_dummyaudio.h">
-      <Filter>src\audio\dummy</Filter>
     </ClInclude>
     <ClInclude Include="src\camera\SDL_camera_c.h">
       <Filter>src\camera</Filter>
@@ -855,6 +852,15 @@
     <ClInclude Include="src\video\xbox360\SDL_xbox360video.h">
       <Filter>src\video\xbox360</Filter>
     </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_xbox360joystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\joystick\xbox360\SDL_xinputjoystick_c.h">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio\xaudio2\SDL_xaudio2.h">
+      <Filter>src\audio\xaudio2</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\build_config\SDL_revision.h.cmake">
@@ -918,9 +924,6 @@
     </ClCompile>
     <ClCompile Include="src\audio\SDL_wave.c">
       <Filter>src\audio</Filter>
-    </ClCompile>
-    <ClCompile Include="src\audio\dummy\SDL_dummyaudio.c">
-      <Filter>src\audio\dummy</Filter>
     </ClCompile>
     <ClCompile Include="src\camera\SDL_camera.c">
       <Filter>src\camera</Filter>
@@ -1026,9 +1029,6 @@
     </ClCompile>
     <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad.c">
       <Filter>src\joystick</Filter>
-    </ClCompile>
-    <ClCompile Include="src\joystick\dummy\SDL_sysjoystick.c">
-      <Filter>src\joystick\dummy</Filter>
     </ClCompile>
     <ClCompile Include="src\libm\s_modf.c">
       <Filter>src\libm</Filter>
@@ -1392,6 +1392,15 @@
     </ClCompile>
     <ClCompile Include="src\video\xbox360\SDL_xbox360framebuffer.c">
       <Filter>src\video\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\xbox360\SDL_xinputjoystick.c">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\joystick\xbox360\SDL_xbox360joystick.c">
+      <Filter>src\joystick\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\audio\xaudio2\SDL_xaudio2.c">
+      <Filter>src\audio\xaudio2</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

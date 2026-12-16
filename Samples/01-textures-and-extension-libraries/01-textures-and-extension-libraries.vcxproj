@@ -23,7 +23,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="02-textures-and-extension-libraries.cpp" />
+    <ClCompile Include="01-textures-and-extension-libraries.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{d4b9eb3c-f278-4863-b275-fa0d47d6639b}</ProjectGuid>
@@ -51,6 +51,7 @@
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">..\..\SDL3x360\include;..\..\SDL3x360\include\SDL3\;..\..\SDL3x360\include\build_config;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Default</CompileAs>
     </ClCompile>
     <Link>
       <AdditionalDependencies>xboxkrnl.lib;xapilib.lib;d3d9.lib;d3dx9.lib;xgraphics.lib;SDL3x360.lib</AdditionalDependencies>

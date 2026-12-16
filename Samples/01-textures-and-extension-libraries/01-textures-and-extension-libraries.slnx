@@ -5,7 +5,7 @@
     <BuildType Name="Release_LTCG" />
     <Platform Name="Xbox 360" />
   </Configurations>
-  <Project Path="02-textures-and-extension-libraries.vcxproj">
+  <Project Path="01-textures-and-extension-libraries.vcxproj" Id="d4b9eb3c-f278-4863-b275-fa0d47d6639b">
     <Deploy />
   </Project>
 </Solution>

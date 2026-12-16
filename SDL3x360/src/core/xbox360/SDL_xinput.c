@@ -30,12 +30,8 @@ extern "C" {
 XInputGetState_t SDL_XInputGetState = NULL;
 XInputSetState_t SDL_XInputSetState = NULL;
 XInputGetCapabilities_t SDL_XInputGetCapabilities = NULL;
-XInputGetCapabilitiesEx_t SDL_XInputGetCapabilitiesEx = NULL;
 
-static HMODULE s_pXInputDLL = NULL;
-static int s_XInputDLLRefCount = 0;
-
-bool WIN_LoadXInputDLL(void)
+bool XBOX360_LoadXInputDLL(void)
 {
     /* Getting handles to system dlls (via LoadLibrary and its variants) is not
      * supported on Xbox, thus, pointers to XInput's functions can't be
@@ -52,7 +48,7 @@ bool WIN_LoadXInputDLL(void)
     return true;
 }
 
-void WIN_UnloadXInputDLL(void)
+void XBOX360_UnloadXInputDLL(void)
 {
 }
 

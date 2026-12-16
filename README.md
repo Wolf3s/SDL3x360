@@ -15,7 +15,7 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 - SDL3_ttf(3.2.2)
 
 # TODO:
-- Port audio, renderer and joystick
+- Port renderer
 - Port some examples to Xbox 360
 
 # Copyright 

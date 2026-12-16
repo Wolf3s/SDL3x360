@@ -22,12 +22,6 @@
 
 #ifdef SDL_VIDEO_DRIVER_XBOX360
 
-// Original Xbox video: one display whose modes follow the dashboard's video
-// settings, and one full-screen window that owns the console's Direct3D 8
-// device. The device is published as a window property for titles that render
-// with D3D8 directly; the window framebuffer (SDL's software renderer and
-// window surfaces) is copied into its back buffer and presented.
-
 #include "../../events/SDL_events_c.h"
 #include "../../events/SDL_keyboard_c.h"
 #include "../SDL_pixels_c.h"
@@ -91,7 +85,7 @@ static bool XBOX360_VideoInit(SDL_VideoDevice *_this)
 
     data->d3d = Direct3DCreate9(D3D_SDK_VERSION);
     if (!data->d3d) {
-        return SDL_SetError("Direct3DCreate8 failed");
+        return SDL_SetError("Direct3DCreate9 failed");
     }
 
     modedata->refresh_rate = 60;

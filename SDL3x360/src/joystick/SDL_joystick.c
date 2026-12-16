@@ -64,6 +64,9 @@ static SDL_JoystickDriver *SDL_joystick_drivers[] = {
 #if defined(SDL_JOYSTICK_DINPUT) || defined(SDL_JOYSTICK_XINPUT) // Before WGI driver, as WGI wants to check if this driver is handling things
     &SDL_WINDOWS_JoystickDriver,
 #endif
+#ifdef SDL_JOYSTICK_XBOX360
+    &SDL_XBOX360_JoystickDriver,
+#endif
 #ifdef SDL_JOYSTICK_WGI
     &SDL_WGI_JoystickDriver,
 #endif

@@ -106,7 +106,6 @@
     <ClInclude Include="include\SDL3\SDL_version.h" />
     <ClInclude Include="include\SDL3\SDL_video.h" />
     <ClInclude Include="include\SDL3\SDL_vulkan.h" />
-    <ClInclude Include="src\audio\dummy\SDL_dummyaudio.h" />
     <ClInclude Include="src\audio\SDL_audiodev_c.h" />
     <ClInclude Include="src\audio\SDL_audioqueue.h" />
     <ClInclude Include="src\audio\SDL_audioresample.h" />
@@ -114,6 +113,7 @@
     <ClInclude Include="src\audio\SDL_audio_channel_converters.h" />
     <ClInclude Include="src\audio\SDL_sysaudio.h" />
     <ClInclude Include="src\audio\SDL_wave.h" />
+    <ClInclude Include="src\audio\xaudio2\SDL_xaudio2.h" />
     <ClInclude Include="src\camera\SDL_camera_c.h" />
     <ClInclude Include="src\camera\SDL_syscamera.h" />
     <ClInclude Include="src\core\xbox360\SDL_xbox360.h" />
@@ -164,6 +164,8 @@
     <ClInclude Include="src\joystick\SDL_sysjoystick.h" />
     <ClInclude Include="src\joystick\usb_ids.h" />
     <ClInclude Include="src\joystick\virtual\SDL_virtualjoystick_c.h" />
+    <ClInclude Include="src\joystick\xbox360\SDL_xbox360joystick_c.h" />
+    <ClInclude Include="src\joystick\xbox360\SDL_xinputjoystick_c.h" />
     <ClInclude Include="src\libm\math_libm.h" />
     <ClInclude Include="src\libm\math_private.h" />
     <ClInclude Include="src\locale\SDL_syslocale.h" />
@@ -254,7 +256,6 @@
   <ItemGroup>
     <ClCompile Include="src\atomic\SDL_atomic.c" />
     <ClCompile Include="src\atomic\SDL_spinlock.c" />
-    <ClCompile Include="src\audio\dummy\SDL_dummyaudio.c" />
     <ClCompile Include="src\audio\SDL_audio.c" />
     <ClCompile Include="src\audio\SDL_audiocvt.c" />
     <ClCompile Include="src\audio\SDL_audiodev.c" />
@@ -263,6 +264,7 @@
     <ClCompile Include="src\audio\SDL_audiotypecvt.c" />
     <ClCompile Include="src\audio\SDL_mixer.c" />
     <ClCompile Include="src\audio\SDL_wave.c" />
+    <ClCompile Include="src\audio\xaudio2\SDL_xaudio2.c" />
     <ClCompile Include="src\camera\dummy\SDL_camera_dummy.c" />
     <ClCompile Include="src\camera\SDL_camera.c" />
     <ClCompile Include="src\core\xbox360\SDL_xbox360.c" />
@@ -298,11 +300,12 @@
     <ClCompile Include="src\io\SDL_asyncio.c" />
     <ClCompile Include="src\io\SDL_iostream.c" />
     <ClCompile Include="src\joystick\controller_type.c" />
-    <ClCompile Include="src\joystick\dummy\SDL_sysjoystick.c" />
     <ClCompile Include="src\joystick\SDL_gamepad.c" />
     <ClCompile Include="src\joystick\SDL_joystick.c" />
     <ClCompile Include="src\joystick\SDL_steam_virtual_gamepad.c" />
     <ClCompile Include="src\joystick\virtual\SDL_virtualjoystick.c" />
+    <ClCompile Include="src\joystick\xbox360\SDL_xbox360joystick.c" />
+    <ClCompile Include="src\joystick\xbox360\SDL_xinputjoystick.c" />
     <ClCompile Include="src\libm\e_atan2.c" />
     <ClCompile Include="src\libm\e_exp.c" />
     <ClCompile Include="src\libm\e_fmod.c" />
