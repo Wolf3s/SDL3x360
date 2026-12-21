@@ -172,6 +172,9 @@
     <Filter Include="src\audio\xaudio2">
       <UniqueIdentifier>{927eb27b-8b4a-4e83-89e3-fe04cfebd69a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\render\xbox360">
+      <UniqueIdentifier>{7c6bd695-9e53-4d90-847b-0ce30e0b0961}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\SDL3\SDL_time.h">
@@ -861,6 +864,9 @@
     <ClInclude Include="src\audio\xaudio2\SDL_xaudio2.h">
       <Filter>src\audio\xaudio2</Filter>
     </ClInclude>
+    <ClInclude Include="src\video\SDL_video_unsupported.h">
+      <Filter>src\video</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\build_config\SDL_revision.h.cmake">
@@ -1138,9 +1144,6 @@
     <ClCompile Include="src\render\SDL_render.c">
       <Filter>src\render</Filter>
     </ClCompile>
-    <ClCompile Include="src\render\SDL_render_unsupported.c">
-      <Filter>src\render</Filter>
-    </ClCompile>
     <ClCompile Include="src\render\SDL_yuv_sw.c">
       <Filter>src\render</Filter>
     </ClCompile>
@@ -1401,6 +1404,12 @@
     </ClCompile>
     <ClCompile Include="src\audio\xaudio2\SDL_xaudio2.c">
       <Filter>src\audio\xaudio2</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\SDL_render_d3d.c">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\video\SDL_video_unsupported.c">
+      <Filter>src\video</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

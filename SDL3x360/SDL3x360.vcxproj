@@ -227,6 +227,7 @@
     <ClInclude Include="src\video\SDL_surface_c.h" />
     <ClInclude Include="src\video\SDL_sysvideo.h" />
     <ClInclude Include="src\video\SDL_video_c.h" />
+    <ClInclude Include="src\video\SDL_video_unsupported.h" />
     <ClInclude Include="src\video\SDL_vulkan_internal.h" />
     <ClInclude Include="src\video\SDL_yuv_c.h" />
     <ClInclude Include="src\video\stb_image.h" />
@@ -344,7 +345,6 @@
     <ClCompile Include="src\process\dummy\SDL_dummyprocess.c" />
     <ClCompile Include="src\process\SDL_process.c" />
     <ClCompile Include="src\render\SDL_render.c" />
-    <ClCompile Include="src\render\SDL_render_unsupported.c" />
     <ClCompile Include="src\render\SDL_yuv_sw.c" />
     <ClCompile Include="src\render\software\SDL_blendfillrect.c" />
     <ClCompile Include="src\render\software\SDL_blendline.c" />
@@ -353,6 +353,7 @@
     <ClCompile Include="src\render\software\SDL_drawpoint.c" />
     <ClCompile Include="src\render\software\SDL_render_sw.c" />
     <ClCompile Include="src\render\software\SDL_triangle.c" />
+    <ClCompile Include="src\render\xbox360\SDL_render_d3d.c" />
     <ClCompile Include="src\SDL.c" />
     <ClCompile Include="src\SDL_assert.c" />
     <ClCompile Include="src\SDL_error.c" />
@@ -416,6 +417,7 @@
     <ClCompile Include="src\video\SDL_stretch.c" />
     <ClCompile Include="src\video\SDL_surface.c" />
     <ClCompile Include="src\video\SDL_video.c" />
+    <ClCompile Include="src\video\SDL_video_unsupported.c" />
     <ClCompile Include="src\video\SDL_vulkan_utils.c" />
     <ClCompile Include="src\video\SDL_yuv.c" />
     <ClCompile Include="src\video\xbox360\SDL_xbox360framebuffer.c" />
