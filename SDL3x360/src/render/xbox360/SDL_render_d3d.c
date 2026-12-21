@@ -32,6 +32,20 @@
 #define D3D_DEBUG_INFO
 #include <d3d9.h>
 
+#ifdef SDL_PLATFORM_XBOX360
+/* Xenos has no fixed function pipeline, so shaders are required to draw anything.
+   SDL's XYZ|DIFFUSE|TEX1 matches POSITION/COLOR0/TEXCOORD0. */
+static D3DXMATRIX g_x360_proj;
+
+/* D3DXMatrixIdentity is not in the libraries this links against. */
+static void x360_identity(D3DXMATRIX *m)
+{
+    SDL_memset(m, 0, sizeof(*m));
+    m->m[0][0] = m->m[1][1] = m->m[2][2] = m->m[3][3] = 1.0f;
+}
+#endif
+
+
 #include "SDL_shaders_d3d.h"
 
 typedef struct
@@ -303,7 +317,7 @@ static void D3D_InitRenderState(D3D_RenderData *data)
 #ifndef SDL_PLATFORM_XBOX360
     IDirect3DDevice9_SetTransform(device, D3DTS_WORLD, &matrix);
     IDirect3DDevice9_SetTransform(device, D3DTS_VIEW, &matrix);
- #endif
+#endif
 
     // Reset our current scale mode
     for (int i = 0; i < SDL_arraysize(data->scaleMode); ++i) {
@@ -1279,9 +1293,18 @@ static bool SetDrawState(D3D_RenderData *data, const SDL_RenderCommand *cmd)
         d3dviewport.MaxZ = 1.0f;
         IDirect3DDevice9_SetViewport(data->device, &d3dviewport);
 
-#ifndef SDL_PLATFORM_XBOX360
         // Set an orthographic projection matrix
         if (viewport->w && viewport->h) {
+#ifdef SDL_PLATFORM_XBOX360
+            /* SetTransform does not exist here, so the ortho projection goes to the
+               vertex shader as constants instead. */
+            x360_identity(&g_x360_proj);
+            g_x360_proj.m[0][0] = 2.0f / viewport->w;
+            g_x360_proj.m[1][1] = -2.0f / viewport->h;
+            g_x360_proj.m[3][0] = -1.0f;
+            g_x360_proj.m[3][1] = 1.0f;
+
+#else
             D3DMATRIX d3dmatrix;
             SDL_zero(d3dmatrix);
             d3dmatrix.m[0][0] = 2.0f / viewport->w;
@@ -1291,8 +1314,8 @@ static bool SetDrawState(D3D_RenderData *data, const SDL_RenderCommand *cmd)
             d3dmatrix.m[3][1] = 1.0f;
             d3dmatrix.m[3][3] = 1.0f;
             IDirect3DDevice9_SetTransform(data->device, D3DTS_PROJECTION, &d3dmatrix);
-        }
 #endif
+        }
 
         data->drawstate.viewport_dirty = false;
     }

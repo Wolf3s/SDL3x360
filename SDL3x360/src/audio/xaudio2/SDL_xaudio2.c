@@ -330,9 +330,9 @@ XAUDIO2_OpenDevice(SDL_AudioDevice *device)
     while ((!valid_format) && (test_format)) {
         switch (test_format) {
         case SDL_AUDIO_U8:
-        case SDL_AUDIO_S16BE:
-        case SDL_AUDIO_S32BE:
-        case SDL_AUDIO_F32BE:
+        case SDL_AUDIO_S16:
+        case SDL_AUDIO_S32:
+        case SDL_AUDIO_F32:
             device->spec.format = test_format;
             valid_format = 1;
             break;

@@ -867,6 +867,18 @@
     <ClInclude Include="src\video\SDL_video_unsupported.h">
       <Filter>src\video</Filter>
     </ClInclude>
+    <ClInclude Include="src\render\xbox360\SDL_shaders_d3d.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\D3D9_PixelShader_Palette_Linear.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\D3D9_PixelShader_Palette_Nearest.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\xbox360\D3D9_PixelShader_YUV.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\build_config\SDL_revision.h.cmake">
@@ -1393,9 +1405,6 @@
     <ClCompile Include="src\video\xbox360\SDL_xbox360video.c">
       <Filter>src\video\xbox360</Filter>
     </ClCompile>
-    <ClCompile Include="src\video\xbox360\SDL_xbox360framebuffer.c">
-      <Filter>src\video\xbox360</Filter>
-    </ClCompile>
     <ClCompile Include="src\joystick\xbox360\SDL_xinputjoystick.c">
       <Filter>src\joystick\xbox360</Filter>
     </ClCompile>
@@ -1410,6 +1419,9 @@
     </ClCompile>
     <ClCompile Include="src\video\SDL_video_unsupported.c">
       <Filter>src\video</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c">
+      <Filter>src\render\xbox360</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

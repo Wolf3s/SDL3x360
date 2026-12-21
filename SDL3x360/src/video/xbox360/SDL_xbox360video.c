@@ -29,6 +29,8 @@
 
 #define XBOX360VID_DRIVER_NAME "xbox360"
 
+int DbgPrint(const char *, ...);
+
 static void XBOX360_AddMode(SDL_VideoDisplay *display, int w, int h, UINT hz, DWORD flags)
 {
     SDL_DisplayMode mode;
@@ -88,7 +90,12 @@ static bool XBOX360_VideoInit(SDL_VideoDevice *_this)
         return SDL_SetError("Direct3DCreate9 failed");
     }
 
-    modedata->refresh_rate = 60;
+    modedata = (SDL_DisplayModeData *)SDL_malloc(sizeof(*modedata));
+    if (!modedata) {
+        return false;
+    }
+    modedata->present_flags = modedata ? modedata->present_flags : 0;
+    modedata->refresh_rate = modedata ? modedata->refresh_rate : 60;
 
     SDL_zero(mode);
     mode.w = 1280;
@@ -277,9 +284,9 @@ static SDL_VideoDevice *XBOX360_CreateDevice(void)
     device->DestroyWindow = XBOX360_DestroyWindow;
     device->SetWindowFullscreen = XBOX360_SetWindowFullscreen;
     device->PumpEvents = XBOX360_PumpEvents;
-    device->CreateWindowFramebuffer = XBOX360_CreateWindowFramebuffer;
-    device->UpdateWindowFramebuffer = XBOX360_UpdateWindowFramebuffer;
-    device->DestroyWindowFramebuffer = XBOX360_DestroyWindowFramebuffer;
+    device->CreateWindowFramebuffer = NULL;
+    device->UpdateWindowFramebuffer = NULL;
+    device->DestroyWindowFramebuffer = NULL;
     device->free = XBOX360_DeleteDevice;
     device->device_caps = VIDEO_DEVICE_CAPS_FULLSCREEN_ONLY;
     return device;
@@ -290,10 +297,10 @@ static SDL_VideoDevice *XBOX360_CreateDevice(void)
 // the default button.
 static bool XBOX360_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonID)
 {
-    OutputDebugStringA(messageboxdata->title ? messageboxdata->title : "SDL message box");
-    OutputDebugStringA(": ");
-    OutputDebugStringA(messageboxdata->message ? messageboxdata->message : "");
-    OutputDebugStringA("\n");
+    DbgPrint(messageboxdata->title ? messageboxdata->title : "SDL message box");
+    DbgPrint(": ");
+    DbgPrint(messageboxdata->message ? messageboxdata->message : "");
+    DbgPrint("\n");
 
     *buttonID = -1;
     for (int i = 0; i < messageboxdata->numbuttons; ++i) {

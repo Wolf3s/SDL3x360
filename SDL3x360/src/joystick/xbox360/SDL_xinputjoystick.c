@@ -97,17 +97,6 @@ static bool GetXInputDeviceInfo(Uint8 userid, Uint16 *pVID, Uint16 *pPID, Uint16
 {
     SDL_XINPUT_CAPABILITIES_EX capabilities;
 
-    if (!XINPUTGETCAPABILITIESEX || XINPUTGETCAPABILITIESEX(1, userid, 0, &capabilities) != ERROR_SUCCESS) {
-        // Use a generic VID/PID representing an XInput controller
-        if (pVID) {
-            *pVID = USB_VENDOR_MICROSOFT;
-        }
-        if (pPID) {
-            *pPID = USB_PRODUCT_XBOX360_XUSB_CONTROLLER;
-        }
-        return false;
-    }
-
     // Fixup for Wireless Xbox 360 Controller
     if (capabilities.ProductId == 0 && capabilities.Capabilities.Flags & XINPUT_CAPS_WIRELESS) {
         capabilities.VendorId = USB_VENDOR_MICROSOFT;
@@ -128,14 +117,6 @@ static bool GetXInputDeviceInfo(Uint8 userid, Uint16 *pVID, Uint16 *pPID, Uint16
 
 int SDL_XINPUT_GetSteamVirtualGamepadSlot(Uint8 userid)
 {
-    SDL_XINPUT_CAPABILITIES_EX capabilities;
-
-    if (XINPUTGETCAPABILITIESEX &&
-        XINPUTGETCAPABILITIESEX(1, userid, 0, &capabilities) == ERROR_SUCCESS &&
-        capabilities.VendorId == USB_VENDOR_VALVE &&
-        capabilities.ProductId == USB_PRODUCT_STEAM_VIRTUAL_GAMEPAD) {
-        return (int)capabilities.unk2;
-    }
     return -1;
 }
 
@@ -187,7 +168,7 @@ static void AddXInputDevice(Uint8 userid, BYTE SubType, JoyStick_DeviceData **pC
     name = GetXInputName(userid, SubType);
     GetXInputDeviceInfo(userid, &vendor, &product, &version);
     if (SDL_ShouldIgnoreJoystick(vendor, product, version, name) ||
-        SDL_JoystickHandledByAnotherDriver(&SDL_WINDOWS_JoystickDriver, vendor, product, version, name)) {
+        SDL_JoystickHandledByAnotherDriver(&SDL_XBOX360_JoystickDriver, vendor, product, version, name)) {
         return;
     }
 

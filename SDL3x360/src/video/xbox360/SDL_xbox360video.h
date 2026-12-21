@@ -1,3 +1,4 @@
+
 /*
   Simple DirectMedia Layer
   Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -20,11 +21,11 @@
 */
 #include "SDL_internal.h"
 
-#ifndef SDL_xboxogvideo_h_
-#define SDL_xboxogvideo_h_
+#ifndef SDL_xbox360video_h_
+#define SDL_xbox360video_h_
 
-#include "../SDL_sysvideo.h"
 #include "../../core/xbox360/SDL_xbox360.h"
+#include "../SDL_sysvideo.h"
 
 // How a display mode is presented (D3DPRESENTFLAG_* and refresh rate).
 struct SDL_DisplayModeData
@@ -52,4 +53,4 @@ extern bool XBOX360_CreateWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *
 extern bool XBOX360_UpdateWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *window, const SDL_Rect *rects, int numrects);
 extern void XBOX360_DestroyWindowFramebuffer(SDL_VideoDevice *_this, SDL_Window *window);
 
-#endif // SDL_xboxogvideo_h_
+#endif

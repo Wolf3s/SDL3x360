@@ -222,7 +222,6 @@ extern XInputGetBatteryInformation_t SDL_XInputGetBatteryInformation;
 #define XINPUTGETSTATE              SDL_XInputGetState
 #define XINPUTSETSTATE              SDL_XInputSetState
 #define XINPUTGETCAPABILITIES       SDL_XInputGetCapabilities
-#define XINPUTGETCAPABILITIESEX     SDL_XInputGetCapabilitiesEx
 #define XINPUTGETBATTERYINFORMATION SDL_XInputGetBatteryInformation
 
 #endif // SDL_xinput_h_

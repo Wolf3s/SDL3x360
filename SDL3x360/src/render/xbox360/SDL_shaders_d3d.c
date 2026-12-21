@@ -22,7 +22,7 @@
 
 #ifdef SDL_VIDEO_RENDER_D3D
 
-#include "../../core/windows/SDL_windows.h"
+#include "../../core/xbox360/SDL_xbox360.h"
 
 #include <d3d9.h>
 
@@ -30,19 +30,19 @@
 
 // The shaders here were compiled with compile_shaders.bat
 
-#define g_ps20_main D3D9_PixelShader_Palette_Nearest
+#define g_xps_main D3D9_PixelShader_Palette_Nearest
 #include "D3D9_PixelShader_Palette_Nearest.h"
-#undef g_ps20_main
+#undef g_xps_main
 
-#define g_ps20_main D3D9_PixelShader_Palette_Linear
+#define g_xps_main D3D9_PixelShader_Palette_Linear
 #include "D3D9_PixelShader_Palette_Linear.h"
-#undef g_ps20_main
+#undef g_xps_main
 
-#define g_ps20_main D3D9_PixelShader_YUV
+#define g_xps_main D3D9_PixelShader_YUV
 #include "D3D9_PixelShader_YUV.h"
-#undef g_ps20_main
+#undef g_xps_main
 
-static const BYTE *D3D9_shaders[] = {
+static const DWORD *D3D9_shaders[] = {
     NULL,
     D3D9_PixelShader_Palette_Nearest,
     D3D9_PixelShader_Palette_Linear,
@@ -52,9 +52,56 @@ SDL_COMPILE_TIME_ASSERT(D3D9_shaders, SDL_arraysize(D3D9_shaders) == NUM_SHADERS
 
 #include <d3dx9.h>
 
+
+#ifdef SDL_PLATFORM_XBOX360
+
+/* The XDK declares ID3DXBuffer but ships none of the ID3DXBuffer_* wrappers
+ * the PC SDK has, so calling one links against a function that does not
+ * exist. Go through the vtable, which is what those wrappers expand to.
+ */
+
+#define ID3DXBuffer_GetBufferPointer(p) ((p)->lpVtbl->GetBufferPointer(p))
+#define ID3DXBuffer_Release(p)          ((p)->lpVtbl->Release(p))
+
+HRESULT D3D9_CreatePixelShader(IDirect3DDevice9 *d3dDevice, D3D9_Shader shader, IDirect3DPixelShader9 **pixelShader)
+{
+    const char *source = (const char*)D3D9_shaders[shader];
+    ID3DXBuffer *code = NULL;
+    ID3DXBuffer *errors = NULL;
+    HRESULT result;
+
+    result = D3DXCompileShader(source, (UINT)SDL_strlen(source), NULL, NULL,
+                               "main", "ps_2_0", 0, &code, &errors, NULL);
+    if (FAILED(result) || !code) {
+        char line[96];
+        SDL_snprintf(line, sizeof(line),
+                     "[d3d] D3DXCompileShader failed, hr 0x%08x%s\r\n",
+                     (unsigned)result, errors ? ":" : " (no message)");
+        OutputDebugStringA(line);
+        if (errors) {
+            OutputDebugStringA((const char *)ID3DXBuffer_GetBufferPointer(errors));
+            OutputDebugStringA("\r\n");
+            ID3DXBuffer_Release(errors);
+        }
+        if (code) {
+            ID3DXBuffer_Release(code);
+        }
+        return FAILED(result) ? result : E_FAIL;
+    }
+    if (errors) {
+        ID3DXBuffer_Release(errors);
+    }
+
+    result = IDirect3DDevice9_CreatePixelShader(
+        d3dDevice, (const DWORD *)ID3DXBuffer_GetBufferPointer(code), pixelShader);
+    ID3DXBuffer_Release(code);
+    return result;
+}
+#else
 HRESULT D3D9_CreatePixelShader(IDirect3DDevice9 *d3dDevice, D3D9_Shader shader, IDirect3DPixelShader9 **pixelShader)
 {
     return IDirect3DDevice9_CreatePixelShader(d3dDevice, (const DWORD *)D3D9_shaders[shader], pixelShader);
 }
+#endif
 
 #endif // SDL_VIDEO_RENDER_D3D
