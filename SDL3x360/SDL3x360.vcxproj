@@ -450,7 +450,7 @@
       <PreprocessorDefinitions>_DEBUG;SDL_PLATFORM_XBOX360;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">include\;include\SDL3;include\build_config;src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Default</CompileAs>
-      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Level4</WarningLevel>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Level3</WarningLevel>
       <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">ProgramDatabase</DebugInformationFormat>
       <InlineFunctionExpansion Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Size</FavorSizeOrSpeed>
@@ -462,7 +462,7 @@
       <PreprocessorDefinitions>NDEBUG;SDL_PLATFORM_XBOX360;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">include\;include\SDL3;include\build_config;src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">ProgramDatabase</DebugInformationFormat>
-      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Level4</WarningLevel>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Level3</WarningLevel>
       <CompileAs Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Default</CompileAs>
     </ClCompile>
   </ItemDefinitionGroup>

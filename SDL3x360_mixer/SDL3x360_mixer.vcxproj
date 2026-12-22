@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Xbox 360">
+      <Configuration>Debug</Configuration>
+      <Platform>Xbox 360</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Xbox 360">
+      <Configuration>Release</Configuration>
+      <Platform>Xbox 360</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\SDL3_mixer\SDL_mixer.h" />
+    <ClInclude Include="src\dr_libs\dr_flac.h" />
+    <ClInclude Include="src\dr_libs\dr_mp3.h" />
+    <ClInclude Include="src\SDL_mixer_internal.h" />
+    <ClInclude Include="src\SDL_mixer_loader.h" />
+    <ClInclude Include="src\stb_vorbis\stb_vorbis.h" />
+    <ClInclude Include="src\timidity\common.h" />
+    <ClInclude Include="src\timidity\instrum.h" />
+    <ClInclude Include="src\timidity\mix.h" />
+    <ClInclude Include="src\timidity\options.h" />
+    <ClInclude Include="src\timidity\output.h" />
+    <ClInclude Include="src\timidity\playmidi.h" />
+    <ClInclude Include="src\timidity\readmidi.h" />
+    <ClInclude Include="src\timidity\resample.h" />
+    <ClInclude Include="src\timidity\tables.h" />
+    <ClInclude Include="src\timidity\timidity.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\decoder_aiff.c" />
+    <ClCompile Include="src\decoder_au.c" />
+    <ClCompile Include="src\decoder_drflac.c" />
+    <ClCompile Include="src\decoder_drmp3.c" />
+    <ClCompile Include="src\decoder_flac.c" />
+    <ClCompile Include="src\decoder_fluidsynth.c" />
+    <ClCompile Include="src\decoder_gme.c" />
+    <ClCompile Include="src\decoder_mpg123.c" />
+    <ClCompile Include="src\decoder_opus.c" />
+    <ClCompile Include="src\decoder_raw.c" />
+    <ClCompile Include="src\decoder_sinewave.c" />
+    <ClCompile Include="src\decoder_stb_vorbis.c" />
+    <ClCompile Include="src\decoder_timidity.c" />
+    <ClCompile Include="src\decoder_voc.c" />
+    <ClCompile Include="src\decoder_vorbis.c" />
+    <ClCompile Include="src\decoder_wav.c" />
+    <ClCompile Include="src\decoder_wavpack.c" />
+    <ClCompile Include="src\decoder_xmp.c" />
+    <ClCompile Include="src\SDL_mixer.c" />
+    <ClCompile Include="src\SDL_mixer_metadata_tags.c" />
+    <ClCompile Include="src\SDL_mixer_spatialization.c" />
+    <ClCompile Include="src\timidity\common.c" />
+    <ClCompile Include="src\timidity\instrum.c" />
+    <ClCompile Include="src\timidity\mix.c" />
+    <ClCompile Include="src\timidity\output.c" />
+    <ClCompile Include="src\timidity\playmidi.c" />
+    <ClCompile Include="src\timidity\readmidi.c" />
+    <ClCompile Include="src\timidity\resample.c" />
+    <ClCompile Include="src\timidity\tables.c" />
+    <ClCompile Include="src\timidity\timidity.c" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{17699e32-187b-4d1f-af21-86da0e4e18c4}</ProjectGuid>
+    <RootNamespace>SDL3x360_mixer</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>clang</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <!-- Modern (clang) toolset: the sample uses the XDK headers (xtl.h), so compile
+         against them. The legacy (2010-01) toolset uses the XDK headers natively. -->
+    <RxdkClangXdkHeaders>true</RxdkClangXdkHeaders>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;DECODER_AIFF;DECODER_AU;DECODER_FLAC_DRFLAC;DECODER_MP3_DRMP3;DECODER_OGGVORBIS_STB;DECODER_MIDI_TIMIDITY;DECODER_VOC;DECODER_WAV;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">..\SDL3x360\include;..\SDL3x360_mixer\include;..\SDL3x360_mixer\include\SDL3_mixer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Default</CompileAs>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Level3</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;DECODER_AIFF;DECODER_AU;DECODER_FLAC_DRFLAC;DECODER_MP3_DRMP3;DECODER_OGGVORBIS_STB;DECODER_MIDI_TIMIDITY;DECODER_VOC;DECODER_WAV;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">..\SDL3x360\include;..\SDL3x360_mixer\include;..\SDL3x360_mixer\include\SDL3_mixer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Default</CompileAs>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Level3</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

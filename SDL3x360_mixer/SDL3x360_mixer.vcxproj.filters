@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{b5a19b3a-e169-46d5-bf97-e98a0e7d9f34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\SDL3_mixer">
+      <UniqueIdentifier>{847bc330-1912-458e-a4d5-cd6aa3ee7a99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{92cdd23c-2318-4135-90cf-95962b26417b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\timidity">
+      <UniqueIdentifier>{8fdfaa7c-7ab2-418e-8f63-d05454e0c44a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\stb_vorbis">
+      <UniqueIdentifier>{99c2d2fc-eba0-4927-bd74-1c77c1f0f56b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\dr_libs">
+      <UniqueIdentifier>{18a25f25-6adb-4c14-934d-ba1ceb5b1542}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\SDL3_mixer\SDL_mixer.h">
+      <Filter>include\SDL3_mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SDL_mixer_internal.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\SDL_mixer_loader.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\common.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\instrum.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\mix.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\options.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\output.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\playmidi.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\readmidi.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\resample.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\tables.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\timidity\timidity.h">
+      <Filter>src\timidity</Filter>
+    </ClInclude>
+    <ClInclude Include="src\stb_vorbis\stb_vorbis.h">
+      <Filter>src\stb_vorbis</Filter>
+    </ClInclude>
+    <ClInclude Include="src\dr_libs\dr_mp3.h">
+      <Filter>src\dr_libs</Filter>
+    </ClInclude>
+    <ClInclude Include="src\dr_libs\dr_flac.h">
+      <Filter>src\dr_libs</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\SDL_mixer_spatialization.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_aiff.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_au.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_drflac.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_drmp3.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_flac.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_fluidsynth.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_gme.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_mpg123.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_opus.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_raw.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_sinewave.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_stb_vorbis.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_timidity.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_voc.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_vorbis.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_wav.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_wavpack.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\decoder_xmp.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_mixer.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SDL_mixer_metadata_tags.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\resample.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\tables.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\timidity.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\common.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\instrum.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\mix.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\output.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\playmidi.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+    <ClCompile Include="src\timidity\readmidi.c">
+      <Filter>src\timidity</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

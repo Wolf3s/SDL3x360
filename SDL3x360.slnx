@@ -5,4 +5,13 @@
   <Project Path="SDL3x360/SDL3x360.vcxproj" Id="042b5c83-2017-4be4-8611-39630d9bea95">
     <Deploy />
   </Project>
+  <Project Path="SDL3x360_image/SDL3x360_image.vcxproj" Id="cae27df6-6b73-4132-b122-7afcbd08ae15">
+    <Deploy />
+  </Project>
+  <Project Path="SDL3x360_mixer/SDL3x360_mixer.vcxproj" Id="17699e32-187b-4d1f-af21-86da0e4e18c4">
+    <Deploy />
+  </Project>
+  <Project Path="SDL3x360_net/SDL3x360_net.vcxproj" Id="a6428388-2a63-4a9a-93b9-9233fde8f6a6">
+    <Deploy />
+  </Project>
 </Solution>

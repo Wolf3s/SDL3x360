@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Xbox 360">
+      <Configuration>Debug</Configuration>
+      <Platform>Xbox 360</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Xbox 360">
+      <Configuration>Release</Configuration>
+      <Platform>Xbox 360</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\SDL3_image\SDL_image.h" />
+    <ClInclude Include="src\IMG.h" />
+    <ClInclude Include="src\IMG_ani.h" />
+    <ClInclude Include="src\IMG_anim_decoder.h" />
+    <ClInclude Include="src\IMG_anim_encoder.h" />
+    <ClInclude Include="src\IMG_avif.h" />
+    <ClInclude Include="src\IMG_gif.h" />
+    <ClInclude Include="src\IMG_libpng.h" />
+    <ClInclude Include="src\IMG_utils.h" />
+    <ClInclude Include="src\IMG_webp.h" />
+    <ClInclude Include="src\IMG_WIC.h" />
+    <ClInclude Include="src\nanosvg.h" />
+    <ClInclude Include="src\nanosvgrast.h" />
+    <ClInclude Include="src\qoi.h" />
+    <ClInclude Include="src\stb_image.h" />
+    <ClInclude Include="src\tiny_jpeg.h" />
+    <ClInclude Include="src\xmlman.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\IMG.c" />
+    <ClCompile Include="src\IMG_ani.c" />
+    <ClCompile Include="src\IMG_anim_decoder.c" />
+    <ClCompile Include="src\IMG_anim_encoder.c" />
+    <ClCompile Include="src\IMG_avif.c" />
+    <ClCompile Include="src\IMG_bmp.c" />
+    <ClCompile Include="src\IMG_gif.c" />
+    <ClCompile Include="src\IMG_gpu.c" />
+    <ClCompile Include="src\IMG_jpg.c" />
+    <ClCompile Include="src\IMG_jxl.c" />
+    <ClCompile Include="src\IMG_lbm.c" />
+    <ClCompile Include="src\IMG_libpng.c" />
+    <ClCompile Include="src\IMG_pcx.c" />
+    <ClCompile Include="src\IMG_png.c" />
+    <ClCompile Include="src\IMG_pnm.c" />
+    <ClCompile Include="src\IMG_qoi.c" />
+    <ClCompile Include="src\IMG_stb.c" />
+    <ClCompile Include="src\IMG_svg.c" />
+    <ClCompile Include="src\IMG_tga.c" />
+    <ClCompile Include="src\IMG_tif.c" />
+    <ClCompile Include="src\IMG_webp.c" />
+    <ClCompile Include="src\IMG_WIC.c" />
+    <ClCompile Include="src\IMG_xcf.c" />
+    <ClCompile Include="src\IMG_xpm.c" />
+    <ClCompile Include="src\IMG_xv.c" />
+    <ClCompile Include="src\IMG_xxx.c" />
+    <ClCompile Include="src\xmlman.c" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{cae27df6-6b73-4132-b122-7afcbd08ae15}</ProjectGuid>
+    <RootNamespace>SDL3x360_image</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>clang</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <!-- Modern (clang) toolset: the sample uses the XDK headers (xtl.h), so compile
+         against them. The legacy (2010-01) toolset uses the XDK headers natively. -->
+    <RxdkClangXdkHeaders>true</RxdkClangXdkHeaders>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;LOAD_ANI;LOAD_BMP;LOAD_GIF;LOAD_JPG;USE_STBIMAGE;LOAD_LBM;LOAD_PCX;LOAD_PNG;LOAD_PNM;LOAD_QOI;LOAD_SVG;LOAD_TGA;LOAD_XCF;LOAD_XPM;LOAD_XV;LOAD_XXX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">..\SDL3x360\include\;..\SDL3x360_image\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Default</CompileAs>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox 360'">Level3</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;LOAD_ANI;LOAD_BMP;LOAD_GIF;LOAD_JPG;USE_STBIMAGE;LOAD_LBM;LOAD_PCX;LOAD_PNG;LOAD_PNM;LOAD_QOI;LOAD_SVG;LOAD_TGA;LOAD_XCF;LOAD_XPM;LOAD_XV;LOAD_XXX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">..\SDL3x360\include\;..\SDL3x360_image\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Default</CompileAs>
+      <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|Xbox 360'">Level3</WarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

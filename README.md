@@ -7,11 +7,11 @@ using [RXDK-SDL3](https://github.com/Team-Resurgent/RXDK-SDL3) and [Official SDL
 
 # Ported libraries:
 - SDL3(3.4.22)
-
-# Missing Libraries to port:
 - SDL3_mixer(3.2.6)
 - SDL3_net(3.2.0)
 - SDL3_image(3.4.10)
+
+# Missing Libraries to port:
 - SDL3_ttf(3.2.2)
 
 # TODO:

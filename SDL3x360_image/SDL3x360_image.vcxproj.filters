@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{196cd94a-3d9f-4713-b650-e05e4ba5b679}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\SDL3_image">
+      <UniqueIdentifier>{b9128825-ff45-4571-bb5c-d8a625acf090}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{9a928b9c-38f4-4c7f-9c9f-b0338a137239}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\SDL3_image\SDL_image.h">
+      <Filter>include\SDL3_image</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_libpng.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_utils.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_webp.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_WIC.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nanosvg.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\nanosvgrast.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\qoi.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\stb_image.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\tiny_jpeg.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\xmlman.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_ani.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_anim_decoder.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_anim_encoder.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_avif.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\IMG_gif.h">
+      <Filter>src</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\IMG_jxl.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_lbm.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_libpng.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_pcx.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_png.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_pnm.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_qoi.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_stb.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_svg.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_tga.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_tif.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_webp.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_WIC.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_xcf.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_xpm.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_xv.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_xxx.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\xmlman.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_ani.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_anim_decoder.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_anim_encoder.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_avif.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_bmp.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_gif.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_gpu.c">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\IMG_jpg.c">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

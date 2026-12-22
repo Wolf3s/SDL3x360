@@ -32,14 +32,67 @@
 
 #include "SDL3_net/SDL_net.h"
 
-#ifdef SDL_PLATFORM_WINDOWS
+#if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
 #define WIN32_LEAN_AND_MEAN 1
+#ifdef SDL_PLATFORM_XBOX360
+#include <xtl.h>
+#include <winsockx.h>
+#include <poll.h>
+#else
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <iphlpapi.h>
+#endif
 typedef SOCKET Socket;
 typedef int SockLen;
+
+#ifdef SDL_PLATFORM_XBOX360 // Compatibility defs
+struct sockaddr_storage {
+#ifdef HAVE_SOCKADDR_SA_LEN
+    unsigned char ss_len;
+#endif /* HAVE_SOCKADDR_SA_LEN */
+    unsigned char ss_family;
+    unsigned char fill[127];
+};
+
+struct addrinfo {
+    int	ai_flags;	/* AI_PASSIVE, AI_CANONNAME */
+    int	ai_family;	/* PF_xxx */
+    int	ai_socktype;	/* SOCK_xxx */
+    int	ai_protocol;	/* 0 or IPPROTO_xxx for IPv4 and IPv6 */
+    size_t	ai_addrlen;	/* length of ai_addr */
+    char* ai_canonname;	/* canonical name for hostname */
+    struct sockaddr* ai_addr;	/* binary address */
+    struct addrinfo* ai_next;	/* next structure in linked list */
+};
+typedef struct sockaddr_storage AddressStorage;
+typedef SockLen socklen_t;
+#define NI_NUMERICHOST	1	/* return the host address, not the name */
+#define NI_NUMERICSERV	2	/* return the service address, not the name */
+#define NI_NOFQDN	4	/* return a short name if in the local domain */
+#define NI_NAMEREQD	8	/* fail if either host or service name is unknown */
+#define NI_DGRAM	16	/* look up datagram service instead of stream */
+/* #define NI_NUMERICSCOPE	32	 return the scope number, not the name */
+
+#define AI_PASSIVE	1	/* socket address is intended for bind() */
+#define AI_CANONNAME	2	/* request for canonical name */
+#define AI_NUMERICHOST	4	/* don't ever try hostname lookup */
+#define AI_EXT		8	/* enable non-portable extensions */
+#define AI_NUMERICSERV	16	/* don't ever try servname lookup */
+#define AI_FQDN		32	/* return the FQDN that was resolved */
+#define AI_ADDRCONFIG	64	/* return configured address families only */
+/* valid flags for addrinfo */
+#define AI_MASK \
+    (AI_PASSIVE | AI_CANONNAME | AI_NUMERICHOST | AI_NUMERICSERV | AI_FQDN | \
+     AI_ADDRCONFIG)
+
+#ifndef SO_ERROR
+#define SO_ERROR 0x1007
+#endif
+
+#else
 typedef SOCKADDR_STORAGE AddressStorage;
+#endif
 
 static int write(SOCKET s, const void *buf, size_t count) {
     return send(s, (const char *)buf, (int) count, 0);
@@ -164,6 +217,83 @@ static int WindowsPoll(struct pollfd *fds, unsigned int nfds, int timeout)
     return retval;
 }
 
+#ifdef SDL_PLATFORM_XBOX360
+//Credits: Sahlberg from libsmb2 for provide the getaddrinfo and freeaddrinfo implementation
+int getaddrinfo(const char* node, const char* service,
+    const struct addrinfo* hints,
+    struct addrinfo** res)
+{
+    struct sockaddr_in* sin;
+
+    sin = malloc(sizeof(struct sockaddr_in));
+    sin->sin_family = AF_INET;
+
+    /* Some error checking would be nice */
+    sin->sin_addr.s_addr = inet_addr(node);
+
+    sin->sin_port = 0;
+    if (service) {
+        sin->sin_port = htons(atoi(service));
+    }
+
+    *res = malloc(sizeof(struct addrinfo));
+    memset(*res, 0, sizeof(struct addrinfo));
+    (*res)->ai_family = AF_INET;
+    (*res)->ai_addrlen = sizeof(struct sockaddr_in);
+    (*res)->ai_addr = (struct sockaddr*)sin;
+
+    return 0;
+}
+
+void freeaddrinfo(struct addrinfo* res)
+{
+    free(res->ai_addr);
+    free(res);
+}
+
+//Credits: Niels Provos and Nick Mathewson from libevent for provide the getnameinfo implementation
+static int getnameinfo(const struct sockaddr* sa, size_t salen, char* host,
+    size_t hostlen, char* serv, size_t servlen, int flags)
+{
+    struct sockaddr_in* sin = (struct sockaddr_in*)sa;
+
+    if (serv != NULL) {
+        char tmpserv[16];
+        SDL_snprintf(tmpserv, sizeof(tmpserv),
+            "%d", ntohs(sin->sin_port));
+        if (strlcpy(serv, tmpserv, servlen) >= servlen)
+            return (-1);
+    }
+
+    if (host != NULL) {
+        if (flags & NI_NUMERICHOST) {
+            if (strlcpy(host, inet_ntoa(sin->sin_addr),
+                hostlen) >= hostlen)
+                return (-1);
+            else
+                return (0);
+        }
+#ifdef WIP_XBOX360
+        else {
+            struct hostent* hp;
+            hp = gethostbyaddr((char*)&sin->sin_addr,
+                sizeof(struct in_addr), AF_INET);
+            if (hp == NULL)
+                return (-2);
+
+            if (strlcpy(host, hp->h_name, hostlen) >= hostlen)
+                return (-1);
+            else
+                return (0);
+        }
+#endif
+    }
+    return (0);
+}
+
+
+#endif
+
 #define poll WindowsPoll
 
 #else
@@ -272,7 +402,7 @@ static bool ShouldSimulateLoss(const int percent_likely_to_lose)
 
 static int CloseSocketHandle(Socket handle)
 {
-#ifdef SDL_PLATFORM_WINDOWS
+#if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     return closesocket(handle);
 #else
     return close(handle);
@@ -281,7 +411,7 @@ static int CloseSocketHandle(Socket handle)
 
 static int LastSocketError(void)
 {
-#ifdef SDL_PLATFORM_WINDOWS
+#if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     return WSAGetLastError();
 #else
     return errno;
@@ -313,7 +443,7 @@ static char *CreateSocketErrorString(int rc)
 
 static char *CreateGetAddrInfoErrorString(int rc)
 {
-#ifdef SDL_PLATFORM_WINDOWS
+#if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     return CreateSocketErrorString(rc);  // same error codes.
 #else
     return SDL_strdup((rc == EAI_SYSTEM) ? strerror(errno) : gai_strerror(rc));
@@ -355,7 +485,7 @@ static bool SetGetAddrInfoErrorBool(const char *msg, int err)
 
 static int MakeSocketNonblocking(Socket handle)
 {
-    #ifdef SDL_PLATFORM_WINDOWS
+    #if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     DWORD one = 1;
     return ioctlsocket(handle, FIONBIO, &one);
     #else
@@ -365,7 +495,7 @@ static int MakeSocketNonblocking(Socket handle)
 
 static bool WouldBlock(const int err)
 {
-    #ifdef SDL_PLATFORM_WINDOWS
+    #if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     return (err == WSAEWOULDBLOCK);
     #else
     return ((err == EWOULDBLOCK) || (err == EAGAIN) || (err == EINPROGRESS));
@@ -1019,11 +1149,24 @@ bool NET_Init(void)
 
     char *origerrstr = NULL;
 
-    #ifdef SDL_PLATFORM_WINDOWS
+    #if defined(SDL_PLATFORM_WINDOWS) || defined(SDL_PLATFORM_XBOX360)
     WSADATA data;
     if (WSAStartup(MAKEWORD(1, 1), &data) != 0) {
         return SetSocketErrorBool("WSAStartup() failed", LastSocketError());
     }
+
+    #if defined(__XBOX__) || defined(SDL_PLATFORM_XBOX360)
+    XNetStartupParams xnsp;
+    int err;
+    SDL_memset(&xnsp, 0, sizeof(xnsp));
+    xnsp.cfgSizeOfStruct = sizeof(XNetStartupParams);
+    xnsp.cfgFlags = XNET_STARTUP_BYPASS_SECURITY;
+    err = XNetStartup(&xnsp);
+    if (err) {
+        return err;
+    }
+    #endif
+
     #else
     signal(SIGPIPE, SIG_IGN);
     #endif
@@ -1051,12 +1194,15 @@ bool NET_Init(void)
         }
     }
 
+#ifndef SDL_PLATFORM_XBOX360
     struct sockaddr_in6 sa_in6;
     SDL_zero(sa_in6);
     if (inet_pton(AF_INET6, "ff02::1", &sa_in6.sin6_addr) == 1) {
         sa_in6.sin6_family = AF_INET6;
         ipv6_broadcast_addr = CreateSDLNetAddrFromSockAddr((const struct sockaddr *) &sa_in6, sizeof (sa_in6));
     }
+
+#endif
 
     interface_rwlock = SDL_CreateRWLock();
     if (!interface_rwlock) {
@@ -1597,11 +1743,12 @@ NET_Server *NET_CreateServer(NET_Address *addr, Uint16 port, SDL_PropertiesID pr
             SDL_SetError("Failed to make new listen socket non-blocking");
             goto failed;
         }
-
+#ifndef SDL_PLATFORM_XBOX360 // We don´t have IPv6 on Xbox 360
         const int one = 1;
         if (ainfo->ai_family == AF_INET6) {
             setsockopt(handle, IPPROTO_IPV6, IPV6_V6ONLY, (const char *) &one, sizeof (one));  // if this fails, oh well.
         }
+#endif
 
         setsockopt(handle, SOL_SOCKET, SO_REUSEADDR, (const char *) &reuseaddr, sizeof (reuseaddr));
 
@@ -1970,6 +2117,14 @@ static NET_Address *FindBroadcastAddress(struct addrinfo *ainfo, Uint32 *interfa
     } else {
         SDL_assert(ni->address != NULL);
         *interface_index = ni->index;
+#ifdef SDL_PLATFORM_XBOX360
+        if (ni->broadcast != NULL) {
+            retval = NET_RefAddress(ni->broadcast);  // we calculated the broadcast address when discovering this interface. It's probably IPv4. We're good to go.
+        }
+        else {
+            SDL_SetError("Can't determine broadcast address for this interface");
+        }
+#else
         if (ni->broadcast != NULL) {
             retval = NET_RefAddress(ni->broadcast);  // we calculated the broadcast address when discovering this interface. It's probably IPv4. We're good to go.
         } else if (ainfo->ai_family == AF_INET6) {   // we fake this for IPv6 on the all-nodes link-local multicast group.
@@ -1977,13 +2132,16 @@ static NET_Address *FindBroadcastAddress(struct addrinfo *ainfo, Uint32 *interfa
         } else {
             SDL_SetError("Can't determine broadcast address for this interface");
         }
+#endif
     }
 
     SDL_UnlockRWLock(interface_rwlock);
 
+#ifndef SDL_PLATFORM_XBOX360
     if (!retval && (ainfo->ai_family == AF_INET6)) {   // we fake this for IPv6 on the all-nodes link-local multicast group.
         retval = NET_RefAddress(ipv6_broadcast_addr);
     }
+#endif
 
     return retval;
 }
@@ -2074,11 +2232,12 @@ NET_DatagramSocket *NET_CreateDatagramSocket(NET_Address *addr, Uint16 port, SDL
 
         setsockopt(handle, SOL_SOCKET, SO_REUSEADDR, (const char *) &reuseaddr, sizeof (reuseaddr));
         setsockopt(handle, SOL_SOCKET, SO_BROADCAST, (const char *) &bcast, sizeof (bcast));
-
+#ifndef SDL_PLATFORM_XBOX360
         if (ainfo->ai_family == AF_INET6) {
             const int one = 1;
             setsockopt(handle, IPPROTO_IPV6, IPV6_V6ONLY, (const char *) &one, sizeof (one));  // if this fails, oh well.
         }
+#endif
 
         const int rc = bind(handle, ainfo->ai_addr, (SockLen) ainfo->ai_addrlen);
         if (rc == SOCKET_ERROR) {
@@ -2087,7 +2246,7 @@ NET_DatagramSocket *NET_CreateDatagramSocket(NET_Address *addr, Uint16 port, SDL
             SetSocketError("Failed to bind socket", err);
             goto failed;
         }
-
+#ifndef SDL_PLATFORM_XBOX360 // We don´t have broadcast support to ipv6 on Xbox 360
         if (sock->allow_broadcast) {
             Uint32 interface_index = 0;  // this will stay zero for INADDR6_ANY, to pick a default interface.
             socket_handle->broadcast = FindBroadcastAddress(ainfo, &interface_index);
@@ -2115,6 +2274,7 @@ NET_DatagramSocket *NET_CreateDatagramSocket(NET_Address *addr, Uint16 port, SDL
                 setsockopt(handle, IPPROTO_IPV6, IPV6_MULTICAST_IF, (const char *) &ifidx, (SockLen) sizeof (ifidx));  // multicast sends go through the same interface.
             }
         }
+#endif
     }
 
     freeaddrinfo(addrwithport);
