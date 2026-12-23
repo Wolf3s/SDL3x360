@@ -266,6 +266,7 @@ static int getnameinfo(const struct sockaddr* sa, size_t salen, char* host,
     }
 
     if (host != NULL) {
+#ifdef WIP_XBOX360
         if (flags & NI_NUMERICHOST) {
             if (strlcpy(host, inet_ntoa(sin->sin_addr),
                 hostlen) >= hostlen)
@@ -273,7 +274,6 @@ static int getnameinfo(const struct sockaddr* sa, size_t salen, char* host,
             else
                 return (0);
         }
-#ifdef WIP_XBOX360
         else {
             struct hostent* hp;
             hp = gethostbyaddr((char*)&sin->sin_addr,

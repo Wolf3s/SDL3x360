@@ -879,6 +879,9 @@
     <ClInclude Include="src\render\xbox360\D3D9_PixelShader_YUV.h">
       <Filter>src\render\xbox360</Filter>
     </ClInclude>
+    <ClInclude Include="src\render\xbox360\gl_shaders360.h">
+      <Filter>src\render\xbox360</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\build_config\SDL_revision.h.cmake">
@@ -1421,6 +1424,9 @@
       <Filter>src\video</Filter>
     </ClCompile>
     <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c">
+      <Filter>src\render\xbox360</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\xbox360\gl_shaders360.cpp">
       <Filter>src\render\xbox360</Filter>
     </ClCompile>
   </ItemGroup>

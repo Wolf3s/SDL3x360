@@ -189,6 +189,7 @@
     <ClInclude Include="src\render\xbox360\D3D9_PixelShader_Palette_Linear.h" />
     <ClInclude Include="src\render\xbox360\D3D9_PixelShader_Palette_Nearest.h" />
     <ClInclude Include="src\render\xbox360\D3D9_PixelShader_YUV.h" />
+    <ClInclude Include="src\render\xbox360\gl_shaders360.h" />
     <ClInclude Include="src\render\xbox360\SDL_shaders_d3d.h" />
     <ClInclude Include="src\SDL_assert_c.h" />
     <ClInclude Include="src\SDL_error_c.h" />
@@ -357,6 +358,7 @@
     <ClCompile Include="src\render\software\SDL_drawpoint.c" />
     <ClCompile Include="src\render\software\SDL_render_sw.c" />
     <ClCompile Include="src\render\software\SDL_triangle.c" />
+    <ClCompile Include="src\render\xbox360\gl_shaders360.cpp" />
     <ClCompile Include="src\render\xbox360\SDL_render_d3d.c" />
     <ClCompile Include="src\render\xbox360\SDL_shaders_d3d.c" />
     <ClCompile Include="src\SDL.c" />

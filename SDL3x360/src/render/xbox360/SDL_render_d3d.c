@@ -35,6 +35,7 @@
 #ifdef SDL_PLATFORM_XBOX360
 /* Xenos has no fixed function pipeline, so shaders are required to draw anything.
    SDL's XYZ|DIFFUSE|TEX1 matches POSITION/COLOR0/TEXCOORD0. */
+#include "gl_shaders360.h"
 static D3DXMATRIX g_x360_proj;
 
 /* D3DXMatrixIdentity is not in the libraries this links against. */
@@ -242,7 +243,11 @@ static D3DFORMAT PixelFormatToD3DFMT(Uint32 format)
     case SDL_PIXELFORMAT_IYUV:
     case SDL_PIXELFORMAT_NV12:
     case SDL_PIXELFORMAT_NV21:
+#ifdef SDL_PLATFORM_XBOX360
+        return D3DFMT_LIN_L8;
+#else
         return D3DFMT_L8;
+#endif
     default:
         return D3DFMT_UNKNOWN;
     }
@@ -1337,6 +1342,28 @@ static bool SetDrawState(D3D_RenderData *data, const SDL_RenderCommand *cmd)
         data->drawstate.cliprect_dirty = false;
     }
 
+#ifdef SDL_PLATFORM_XBOX360
+    /* Bind vertex declaration, pixel shader and projection -- the fixed function
+       calls SDL uses for this do nothing on Xenos. */
+    {
+        GLShaders_Select(texture ? GLPS_MODULATE : GLPS_COLOR_ONLY);
+        GLShaders_Apply(data->device,
+                        D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1,
+                        &g_x360_proj);
+
+        /* GLShaders_Apply ends with a SetPixelShader of its own, which undoes
+           the YUV shader chosen above -- so a YUV texture drew through
+           GLPS_MODULATE, which samples the luma plane alone and modulates it
+           by the vertex colour. That is a correct greyscale picture, which is
+           why it looks like a working renderer rather than a broken one.
+           Rebind ours last. The vertex shader and its constants are still the
+           ones just set, which is what we want; only the pixel stage differs. */
+        if (data->drawstate.shader) {
+            IDirect3DDevice9_SetPixelShader(data->device, (D3DPixelShader*)data->drawstate.shader);
+        }
+    }
+#endif
+
     return true;
 }
 
@@ -2030,6 +2057,11 @@ static bool D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, SDL_P
     pparams.BackBufferCount = 1;
     pparams.SwapEffect = D3DSWAPEFFECT_DISCARD;
 
+#ifdef SDL_PLATFORM_XBOX360
+    pparams.Windowed = FALSE;
+    pparams.BackBufferFormat = PixelFormatToD3DFMT(fullscreen_mode->format);
+    pparams.FullScreen_RefreshRateInHz = (UINT)SDL_ceilf(fullscreen_mode->refresh_rate);
+#else
     if (fullscreen_mode) {
         pparams.Windowed = FALSE;
         pparams.BackBufferFormat = PixelFormatToD3DFMT(fullscreen_mode->format);
@@ -2039,6 +2071,7 @@ static bool D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, SDL_P
         pparams.BackBufferFormat = D3DFMT_UNKNOWN;
         pparams.FullScreen_RefreshRateInHz = 0;
     }
+#endif
     pparams.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
 
     // Get the adapter for the display that the window is on
@@ -2110,15 +2143,23 @@ static bool D3D_CreateRenderer(SDL_Renderer *renderer, SDL_Window *window, SDL_P
         return D3D_SetError("GetPresentParameters()", result);
     }
     IDirect3DSwapChain9_Release(chain);
-    data->pparams = pparams;
 #endif
+    data->pparams = pparams;
 
+#ifdef SDL_PLATFORM_XBOX360
+    /* One known GPU, and the caps query is not supported the same way here, so
+       use its known limits. */
+    SDL_zero(caps);
+    SDL_SetNumberProperty(SDL_GetRendererProperties(renderer), SDL_PROP_RENDERER_MAX_TEXTURE_SIZE_NUMBER, SDL_min(4096, 4096));
+    data->enableSeparateAlphaBlend = true;
+#else
     IDirect3DDevice9_GetDeviceCaps(data->device, &caps);
     SDL_SetNumberProperty(SDL_GetRendererProperties(renderer), SDL_PROP_RENDERER_MAX_TEXTURE_SIZE_NUMBER, SDL_min(caps.MaxTextureWidth, caps.MaxTextureHeight));
 
     if (caps.PrimitiveMiscCaps & D3DPMISCCAPS_SEPARATEALPHABLEND) {
         data->enableSeparateAlphaBlend = true;
     }
+#endif
 
     // Store the default render target
     IDirect3DDevice9_GetRenderTarget(data->device, 0, &data->defaultRenderTarget);
